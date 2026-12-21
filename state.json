@@ -1,0 +1,98 @@
+{
+  "goal": "Build a tiny todo service: model, API and tests",
+  "wave": 6,
+  "tokens": 7245,
+  "feedback": {},
+  "dag": {
+    "plan": {
+      "id": "plan",
+      "role": "planner",
+      "task": "Plan this goal: Build a tiny todo service: model, API and tests",
+      "deps": [],
+      "status": "done",
+      "attempts": 1,
+      "output": "spec.md written; 5 tasks planned"
+    },
+    "model": {
+      "id": "model",
+      "role": "coder",
+      "task": "Write model.py exactly as in spec.md",
+      "deps": [
+        "plan"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "model.py: Todo + TodoStore (add/get/all)"
+    },
+    "api": {
+      "id": "api",
+      "role": "coder",
+      "task": "Write api.py exactly as in spec.md",
+      "deps": [
+        "plan"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "api.py: create_todo, complete_todo, list_todos"
+    },
+    "tests": {
+      "id": "tests",
+      "role": "tester",
+      "task": "Write test_todo.py covering spec.md",
+      "deps": [
+        "plan"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "test_todo.py: 6 tests"
+    },
+    "run_tests": {
+      "id": "run_tests",
+      "role": "tester",
+      "task": "Run the test suite",
+      "deps": [
+        "model",
+        "api",
+        "tests"
+      ],
+      "status": "failed",
+      "attempts": 1,
+      "output": ""
+    },
+    "review": {
+      "id": "review",
+      "role": "reviewer",
+      "task": "Review model.py and api.py against spec.md",
+      "deps": [
+        "run_tests_2"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "matches spec; approve"
+    },
+    "fix_1": {
+      "id": "fix_1",
+      "role": "coder",
+      "task": "Make the failing tests pass.\nE       AssertionError: assert ['closed'] == ['open']\nE         \nE         At index 0 diff: 'closed' != 'open'\nE         Use -v to get more diff\nFAILED test_todo.py::test_list_hides_done_by_default - AssertionError: assert ['closed'] == ['open']\n1 failed, 5 passed",
+      "deps": [
+        "model",
+        "api",
+        "tests"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "api.py: fixed inverted filter in list_todos"
+    },
+    "run_tests_2": {
+      "id": "run_tests_2",
+      "role": "tester",
+      "task": "Run the test suite",
+      "deps": [
+        "fix_1"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "output": "suite executed"
+    }
+  }
+}
